@@ -57,6 +57,13 @@ describe 'Heap#clone', ->
     b = a.clone()
     a.toArray().should.eql(b.toArray())
 
+  it 'should preserve custom ordering in clones and copies', ->
+    heap = new Heap (a, b) -> b - a
+    heap.push(v) for v in [1..5]
+    for copy in [heap.clone(), heap.copy()]
+      (copy.pop() until copy.empty()).should.eql([5..1])
+    heap.size().should.eql(5)
+
 describe 'Heap.nsmallest', ->
   it 'should return exactly n elements when size() >= n', ->
     Heap.nsmallest([1..10], 3).should.eql([1..3])
