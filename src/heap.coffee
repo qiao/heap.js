@@ -191,7 +191,7 @@ class Heap
     @nodes.length
 
   clone: ->
-    heap = new Heap()
+    heap = new Heap(@cmp)
     heap.nodes = @nodes.slice(0)
     heap
 
